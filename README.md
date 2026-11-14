@@ -13,9 +13,7 @@ To Upgrade
 Replace all instances of `terminaltables` with `terminaltables3` in your code. If other libraries depend on `terminaltables`
 in your venv they will not conflict because it is a new namespace.
 
-The documentation in `docs/` is maintained for this fork.
-
-📖 Full documentation: https://github.com/matthewdeanmartin/terminaltables3/tree/master/docs
+📖 Full documentation: https://terminaltables3.readthedocs.io/en/latest/
 
 Quickstart
 ==========

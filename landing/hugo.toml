@@ -1,5 +1,5 @@
 baseURL = "https://matthewdeanmartin.github.io/terminaltables3/"
-languageCode = "en-us"
+locale = "en-us"
 title = "terminaltables3"
 disableKinds = ["taxonomy", "term", "RSS"]
 

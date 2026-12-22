@@ -19,13 +19,15 @@ versions on macOS and Windows.
 ## Preparing a Release
 
 1. Add user-visible changes under `Unreleased` in `CHANGELOG.md`.
-2. Each push to `master` refreshes the draft GitHub Release from `Unreleased`.
-   Review the draft's version and notes, then publish it from the current
-   `master` commit.
-3. Publishing runs `build.yml`: `kaclm release-bump` updates the changelog,
-   `pyproject.toml`, and `terminaltables3.__version__`, then opens a release
-   pull request. The workflow builds and publishes from that bumped branch.
-4. Merge the release pull request after the PyPI publish succeeds.
+2. Run **Prepare Release** from the Actions tab. It bumps the changelog and version
+   files on a branch, tests and builds it, then opens a pull request.
+3. Merge that pull request. **Create Draft Release** drafts a GitHub release for it.
+4. Publish the draft. That tags the bumped commit and runs `build.yml`, which
+   uploads to PyPI.
+
+If a release fails, do not bump again. Re-run the failed job, or merge a fix, run
+`uvx --from keepachangelog-manager-fork kaclm release-rollback --tag vX.Y.Z --retry --yes`, run
+**Create Draft Release**, and publish the same version.
 
 ## Updating Docs
 

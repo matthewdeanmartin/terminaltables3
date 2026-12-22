@@ -52,7 +52,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           ABANDON: ${{ inputs.allow_unpublished && '--allow-unpublished' || '' }}
         run: >-
-          uvx --from keepachangelog-manager-fork==6.11.1 kaclm release-bump --version "$VERSION" --base master
+          uvx --from keepachangelog-manager-fork==6.12.0 kaclm release-bump --version "$VERSION" --base master
           --check-pypi terminaltables3 --no-skip-ci --github-output --yes ${ABANDON:+"$ABANDON"}
 
   check:
@@ -84,7 +84,7 @@ jobs:
       - name: Verify versions agree
         env:
           VERSION: ${{ needs.bump.outputs.version }}
-        run: uvx --from keepachangelog-manager-fork==6.11.1 kaclm release-verify --version "$VERSION" --dist dist
+        run: uvx --from keepachangelog-manager-fork==6.12.0 kaclm release-verify --version "$VERSION" --dist dist
 
   pull-request:
     name: Open pull request
@@ -110,7 +110,7 @@ jobs:
           BRANCH: ${{ needs.bump.outputs.branch }}
           VERSION: ${{ needs.bump.outputs.version }}
         run: >-
-          uvx --from keepachangelog-manager-fork==6.11.1 kaclm github-pr --repository "$GITHUB_REPOSITORY"
+          uvx --from keepachangelog-manager-fork==6.12.0 kaclm github-pr --repository "$GITHUB_REPOSITORY"
           --head "$BRANCH" --base master --no-skip-ci
           --title "chore: release $VERSION"
           --body "Bumps to $VERSION; tests and builds passed in Prepare Release, so checks waiting for approval here are optional. After merging, publish the draft GitHub release to tag this version and upload it."

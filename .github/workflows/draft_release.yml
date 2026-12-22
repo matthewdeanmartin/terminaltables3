@@ -19,4 +19,4 @@ jobs:
       - name: Create or update draft
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: uvx --from keepachangelog-manager-fork==6.11.1 kaclm github-release --repository "$GITHUB_REPOSITORY" --pending-only
+        run: uvx --from keepachangelog-manager-fork==6.12.0 kaclm github-release --repository "$GITHUB_REPOSITORY" --pending-only

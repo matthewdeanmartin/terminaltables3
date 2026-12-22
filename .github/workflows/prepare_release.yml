@@ -53,7 +53,7 @@ jobs:
           ABANDON: ${{ inputs.allow_unpublished && '--allow-unpublished' || '' }}
         run: >-
           uvx --from keepachangelog-manager-fork==6.11.1 kaclm release-bump --version "$VERSION" --base master
-          --check-pypi terminaltables3 --no-skip-ci --github-output --yes $ABANDON
+          --check-pypi terminaltables3 --no-skip-ci --github-output --yes ${ABANDON:+"$ABANDON"}
 
   check:
     name: Check
